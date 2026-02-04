@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio Muhamad Haiqal - Calon Pro Player Mobile Legends">
+  <meta name="keywords" content="Muhamad Haiqal, Pro Player, Mobile Legends, Gaming, Portfolio">
+  <meta name="author" content="Muhamad Haiqal">
+  <title>Muhamad Haiqal - Pro Player Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --bg-primary: #faf8f5;
+      --bg-secondary: #ffffff;
+      --text-primary: #2d3748;
+      --accent-primary: #4a90a4;
+      --accent-secondary: #d4a574;
+    }
+    
+    .dark {
+      --bg-primary: #1a1f2e;
+      --bg-secondary: #252d3d;
+      --text-primary: #f7f8f9;
+      --accent-primary: #64b5c6;
+      --accent-secondary: #e8b88a;
+    }
+    
+    * {
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .font-body {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .bg-primary {
+      background-color: var(--bg-primary);
+    }
+    
+    .bg-secondary {
+      background-color: var(--bg-secondary);
+    }
+    
+    .text-main {
+      color: var(--text-primary);
+    }
+    
+    .accent-primary {
+      color: var(--accent-primary);
+    }
+    
+    .accent-secondary {
+      color: var(--accent-secondary);
+    }
+    
+    .bg-accent-primary {
+      background-color: var(--accent-primary);
+    }
+    
+    .bg-accent-secondary {
+      background-color: var(--accent-secondary);
+    }
+    
+    .border-accent {
+      border-color: var(--accent-primary);
+    }
+    
+    .parallax-bg {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .animate-pulse-slow {
+      animation: pulse-slow 3s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    .skill-bar {
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: 9999px;
+      height: 100%;
+      transition: width 1.5s ease-out;
+    }
+    
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .dark .glass-effect {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .hover-lift {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .hover-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .sidebar-link {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .sidebar-link::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 3px;
+      background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .sidebar-link:hover::before,
+    .sidebar-link.active::before {
+      transform: scaleY(1);
+    }
+    
+    .counter-number {
+      font-variant-numeric: tabular-nums;
+    }
+    
+    .chat-bubble {
+      animation: bounce-in 0.5s ease-out;
+    }
+    
+    @keyframes bounce-in {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(74, 144, 164, 0.2);
+    }
+    
+    .dark input:focus, .dark textarea:focus {
+      box-shadow: 0 0 0 3px rgba(100, 181, 198, 0.2);
+    }
+
+    .toast {
+      animation: slide-in 0.3s ease-out;
+    }
+    
+    @keyframes slide-in {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .game-console-svg {
+      filter: drop-shadow(0 10px 30px rgba(74, 144, 164, 0.3));
+    }
+    
+    .dark .game-console-svg {
+      filter: drop-shadow(0 10px 30px rgba(100, 181, 198, 0.4));
+    }
+  </style>
+</head>
+<body class="h-full font-body bg-primary text-main">
+  <div id="app-wrapper" class="h-full w-full overflow-auto">
+    
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2"></div>
+    
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-secondary shadow-xl z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+      <div class="p-6 h-full flex flex-col">
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-12 h-12 rounded-full bg-accent-primary flex items-center justify-center text-white font-bold text-xl">
+            MH
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-lg" id="sidebar-name">Muhamad Haiqal</h2>
+            <p class="text-sm opacity-70">Pro Player</p>
+          </div>
+        </div>
+        
+        <nav class="flex-1 space-y-2">
+          <a href="#home" class="sidebar-link active block px-4 py-3 rounded-r-lg hover:bg-primary">
+            <span class="flex items-center gap-3">
+              <svg class="w-5 h-5 accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+              </svg>
+              Beranda
+            </span>
+          </a>
+          <a href="#about" class="sidebar-link block px-4 py-3 rounded-r-lg hover:bg-primary">
+            <span class="flex items-center gap-3">
+              <svg class="w-5 h-5 accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+              </svg>
+              Tentang Saya
+            </span>
+          </a>
+          <a href="#skills" class="sidebar-link block px-4 py-3 rounded-r-lg hover:bg-primary">
+            <span class="flex items-center gap-3">
+              <svg class="w-5 h-5 accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+              </svg>
+              Kemampuan
+            </span>
+          </a>
+          <a href="#experience" class="sidebar-link block px-4 py-3 rounded-r-lg hover:bg-primary">
+            <span class="flex items-center gap-3">
+              <svg class="w-5 h-5 accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              Pengalaman
+            </span>
+          </a>
+          <a href="#contact" class="sidebar-link block px-4 py-3 rounded-r-lg hover:bg-primary">
+            <span class="flex items-center gap-3">
+              <svg class="w-5 h-5 accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              Kontak
+            </span>
+          </a>
+        </nav>
+        
+        <!-- Social Links -->
+        <div class="mt-auto pt-6 border-t border-gray-200 dark:border-gray-700">
+          <p class="text-sm opacity-70 mb-3">Ikuti Saya</p>
+          <div class="flex gap-3">
+            <a href="https://instagram.com/000haiqal" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-accent-primary flex items-center justify-center text-white hover:scale-110 transition-transform">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <a href="mailto:haiqalabang73@gmail.com" class="w-10 h-10 rounded-full bg-accent-secondary flex items-center justify-center text-white hover:scale-110 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Mobile Menu Button -->
+    <button id="mobile-menu-btn" class="lg:hidden fixed top-4 left-4 z-50 w-12 h-12 rounded-full bg-accent-primary text-white shadow-lg flex items-center justify-center">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+    
+    <!-- Main Content -->
+    <main class="lg:ml-64 min-h-full">
+      
+      <!-- Header / Navbar -->
+      <header class="sticky top-0 z-30 bg-secondary shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16">
+            <div class="font-display font-bold text-xl gradient-text" id="header-title">MH Portfolio</div>
+            
+            <nav class="hidden md:flex items-center gap-6">
+              <a href="#home" class="hover:text-[var(--accent-primary)] transition-colors">Beranda</a>
+              <a href="#about" class="hover:text-[var(--accent-primary)] transition-colors">Tentang</a>
+              <a href="#skills" class="hover:text-[var(--accent-primary)] transition-colors">Kemampuan</a>
+              <a href="#contact" class="hover:text-[var(--accent-primary)] transition-colors">Kontak</a>
+            </nav>
+            
+            <div class="flex items-center gap-4">
+              <!-- Dark/Light Mode Toggle -->
+              <button id="theme-toggle" class="relative w-14 h-8 rounded-full bg-gray-200 dark:bg-gray-700 transition-colors">
+                <div class="absolute top-1 left-1 w-6 h-6 rounded-full bg-white shadow-md transform transition-transform dark:translate-x-6 flex items-center justify-center">
+                  <svg id="sun-icon" class="w-4 h-4 text-yellow-500 dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/>
+                  </svg>
+                  <svg id="moon-icon" class="w-4 h-4 text-blue-400 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+                  </svg>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Hero Section -->
+      <section id="home" class="relative min-h-[90%] flex items-center overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 bg-gradient-to-br from-[var(--accent-primary)]/10 via-transparent to-[var(--accent-secondary)]/10"></div>
+        <div class="absolute top-20 right-20 w-72 h-72 rounded-full bg-[var(--accent-primary)]/20 blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-20 left-20 w-96 h-96 rounded-full bg-[var(--accent-secondary)]/20 blur-3xl animate-pulse-slow" style="animation-delay: 1.5s"></div>
+        
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="text-center lg:text-left scroll-reveal">
+              <p class="text-sm uppercase tracking-widest accent-primary mb-4 font-medium">Selamat Datang</p>
+              <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold mb-6" id="hero-title">
+                <span class="gradient-text">Pro Player</span>
+              </h1>
+              <h2 class="text-2xl sm:text-3xl font-light mb-8 opacity-80" id="hero-subtitle">Mobile Legends</h2>
+              <p class="text-lg opacity-70 mb-10 max-w-lg mx-auto lg:mx-0">
+                Saya <span class="font-semibold" id="hero-name">Muhamad Haiqal</span>, calon pro player yang berdedikasi untuk mencapai puncak kompetisi Mobile Legends.
+              </p>
+              <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                <a href="#contact" class="px-8 py-4 rounded-full bg-accent-primary text-white font-semibold hover:scale-105 transition-transform shadow-lg hover:shadow-xl">
+                  Hubungi Saya
+                </a>
+                <button id="download-cv-btn" class="px-8 py-4 rounded-full border-2 border-accent font-semibold hover:bg-[var(--accent-primary)] hover:text-white transition-all">
+                  📄 Unduh CV
+                </button>
+              </div>
+            </div>
+            
+            <div class="relative flex justify-center scroll-reveal" style="transition-delay: 0.2s">
+              <!-- Game Console SVG -->
+              <div class="relative animate-float">
+                <svg class="game-console-svg w-80 h-80 sm:w-96 sm:h-96" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Controller Body -->
+                  <ellipse cx="200" cy="200" rx="160" ry="100" fill="url(#controller-gradient)" stroke="var(--accent-primary)" stroke-width="3"/>
+                  
+                  <!-- Left Handle -->
+                  <path d="M60 200 Q30 220 40 280 Q50 340 80 350 Q110 360 130 320 Q140 280 100 240 Q80 220 60 200" fill="url(#handle-gradient)" stroke="var(--accent-primary)" stroke-width="2"/>
+                  
+                  <!-- Right Handle -->
+                  <path d="M340 200 Q370 220 360 280 Q350 340 320 350 Q290 360 270 320 Q260 280 300 240 Q320 220 340 200" fill="url(#handle-gradient)" stroke="var(--accent-primary)" stroke-width="2"/>
+                  
+                  <!-- D-Pad -->
+                  <rect x="90" y="170" width="50" height="15" rx="3" fill="var(--text-primary)" opacity="0.8"/>
+                  <rect x="107.5" y="152.5" width="15" height="50" rx="3" fill="var(--text-primary)" opacity="0.8"/>
+                  
+                  <!-- Action Buttons -->
+                  <circle cx="290" cy="160" r="12" fill="#ef4444" stroke="white" stroke-width="2"/>
+                  <circle cx="320" cy="180" r="12" fill="#22c55e" stroke="white" stroke-width="2"/>
+                  <circle cx="260" cy="180" r="12" fill="#3b82f6" stroke="white" stroke-width="2"/>
+                  <circle cx="290" cy="200" r="12" fill="#eab308" stroke="white" stroke-width="2"/>
+                  
+                  <!-- Analog Sticks -->
+                  <circle cx="150" cy="240" r="25" fill="var(--bg-secondary)" stroke="var(--accent-primary)" stroke-width="2"/>
+                  <circle cx="150" cy="240" r="15" fill="var(--accent-primary)" opacity="0.5"/>
+                  
+                  <circle cx="250" cy="240" r="25" fill="var(--bg-secondary)" stroke="var(--accent-primary)" stroke-width="2"/>
+                  <circle cx="250" cy="240" r="15" fill="var(--accent-primary)" opacity="0.5"/>
+                  
+                  <!-- Center Buttons -->
+                  <rect x="175" y="175" width="20" height="8" rx="2" fill="var(--text-primary)" opacity="0.6"/>
+                  <rect x="205" y="175" width="20" height="8" rx="2" fill="var(--text-primary)" opacity="0.6"/>
+                  
+                  <!-- Home Button -->
+                  <circle cx="200" cy="200" r="15" fill="var(--accent-secondary)" stroke="white" stroke-width="2"/>
+                  <polygon points="200,190 208,200 200,198 192,200" fill="white"/>
+                  
+                  <!-- LED Lights -->
+                  <circle cx="170" cy="130" r="5" fill="#22c55e" class="animate-pulse"/>
+                  <circle cx="190" cy="125" r="5" fill="#22c55e" opacity="0.3"/>
+                  <circle cx="210" cy="125" r="5" fill="#22c55e" opacity="0.3"/>
+                  <circle cx="230" cy="130" r="5" fill="#22c55e" opacity="0.3"/>
+                  
+                  <!-- Gradients -->
+                  <defs>
+                    <linearGradient id="controller-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color:var(--bg-secondary)"/>
+                      <stop offset="100%" style="stop-color:var(--bg-primary)"/>
+                    </linearGradient>
+                    <linearGradient id="handle-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color:var(--bg-secondary)"/>
+                      <stop offset="100%" style="stop-color:var(--bg-primary)"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                
+                <!-- Floating Elements -->
+                <div class="absolute -top-4 -right-4 w-16 h-16 rounded-xl bg-accent-primary rotate-12 flex items-center justify-center text-white text-2xl shadow-lg">
+                  🎮
+                </div>
+                <div class="absolute -bottom-4 -left-4 w-14 h-14 rounded-full bg-accent-secondary flex items-center justify-center text-white text-xl shadow-lg animate-pulse">
+                  ⚔️
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Stats Counter Section -->
+      <section class="py-16 bg-secondary">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="text-center scroll-reveal">
+              <div class="text-4xl sm:text-5xl font-bold gradient-text counter-number" data-target="500">0</div>
+              <p class="mt-2 opacity-70">Jam Bermain</p>
+            </div>
+            <div class="text-center scroll-reveal" style="transition-delay: 0.1s">
+              <div class="text-4xl sm:text-5xl font-bold gradient-text counter-number" data-target="150">0</div>
+              <p class="mt-2 opacity-70">Match Dimainkan</p>
+            </div>
+            <div class="text-center scroll-reveal" style="transition-delay: 0.2s">
+              <div class="text-4xl sm:text-5xl font-bold gradient-text counter-number" data-target="85">0</div>
+              <p class="mt-2 opacity-70">Win Rate %</p>
+            </div>
+            <div class="text-center scroll-reveal" style="transition-delay: 0.3s">
+              <div class="text-4xl sm:text-5xl font-bold gradient-text counter-number" data-target="10">0</div>
+              <p class="mt-2 opacity-70">Hero Favorit</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- About Section -->
+      <section id="about" class="py-20 bg-primary">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16 scroll-reveal">
+            <h2 class="font-display text-4xl sm:text-5xl font-bold mb-4">Tentang <span class="gradient-text">Saya</span></h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] mx-auto rounded-full"></div>
+          </div>
+          
+          <div class="grid lg:grid-cols-2 gap-12 items-start">
+            <!-- Profile Card -->
+            <div class="bg-secondary rounded-3xl p-8 shadow-xl hover-lift scroll-reveal">
+              <div class="flex items-center gap-6 mb-8">
+                <div class="w-24 h-24 rounded-full bg-gradient-to-br from-[var(--accent-primary)] to-[var(--accent-secondary)] flex items-center justify-center text-white text-3xl font-bold shadow-lg">
+                  MH
+                </div>
+                <div>
+                  <h3 class="font-display text-2xl font-bold" id="about-name">Muhamad Haiqal</h3>
+                  <p class="accent-primary font-medium" id="about-title">Calon Pro Player Mobile Legends</p>
+                </div>
+              </div>
+              
+              <p class="text-lg leading-relaxed opacity-80 mb-8" id="about-bio">
+                Saya Muhamad Haiqal, seorang remaja yang memiliki impian besar untuk menjadi pro player Mobile Legends. Dengan dedikasi dan latihan yang konsisten, saya terus mengasah kemampuan bermain game saya untuk mencapai level kompetitif profesional.
+              </p>
+              
+              <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 accent-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                  <span>haiqalabang73@gmail.com</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 accent-primary" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/>
+                  </svg>
+                  <span>@000haiqal</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Education & Experience -->
+            <div class="space-y-8">
+              <!-- Education -->
+              <div class="bg-secondary rounded-3xl p-8 shadow-xl hover-lift scroll-reveal" style="transition-delay: 0.2s">
+                <h4 class="font-display text-xl font-bold mb-6 flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-full bg-accent-primary flex items-center justify-center text-white">🎓</span>
+                  Pendidikan
+                </h4>
+                <div class="space-y-4">
+                  <div class="relative pl-6 border-l-2 border-[var(--accent-primary)] pb-4">
+                    <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-accent-primary"></div>
+                    <p class="font-semibold">SMAN 1 Subang</p>
+                    <p class="text-sm opacity-70">2023 – Sekarang</p>
+                  </div>
+                  <div class="relative pl-6 border-l-2 border-[var(--accent-secondary)] pb-4">
+                    <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-accent-secondary"></div>
+                    <p class="font-semibold">SMPN 5 Subang</p>
+                    <p class="text-sm opacity-70">2020 – 2023</p>
+                  </div>
+                  <div class="relative pl-6 border-l-2 border-gray-300">
+                    <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-gray-400"></div>
+                    <p class="font-semibold">SD Ra Kartini</p>
+                    <p class="text-sm opacity-70">2014 – 2020</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Hobbies -->
+              <div class="bg-secondary rounded-3xl p-8 shadow-xl hover-lift scroll-reveal" style="transition-delay: 0.3s">
+                <h4 class="font-display text-xl font-bold mb-6 flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-full bg-accent-secondary flex items-center justify-center text-white">❤️</span>
+                  Kegemaran
+                </h4>
+                <div class="flex flex-wrap gap-3">
+                  <span class="px-4 py-2 rounded-full bg-primary text-sm font-medium">🎮 Main Game</span>
+                  <span class="px-4 py-2 rounded-full bg-primary text-sm font-medium">⚽ Olahraga</span>
+                  <span class="px-4 py-2 rounded-full bg-primary text-sm font-medium">🎬 Menonton Film</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Skills Section -->
+      <section id="skills" class="py-20 bg-secondary">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16 scroll-reveal">
+            <h2 class="font-display text-4xl sm:text-5xl font-bold mb-4">Kemampuan <span class="gradient-text">Saya</span></h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] mx-auto rounded-full"></div>
+          </div>
+          
+          <div class="max-w-2xl mx-auto">
+            <div class="bg-primary rounded-3xl p-8 shadow-xl scroll-reveal">
+              <div class="space-y-8">
+                <!-- Skill 1 -->
+                <div>
+                  <div class="flex justify-between mb-3">
+                    <span class="font-semibold flex items-center gap-2">
+                      <span class="text-xl">🎮</span> Bermain Game
+                    </span>
+                    <span class="accent-primary font-bold">90%</span>
+                  </div>
+                  <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                    <div class="skill-bar" data-width="90" style="width: 0%"></div>
+                  </div>
+                </div>
+                
+                <!-- Skill 2 -->
+                <div>
+                  <div class="flex justify-between mb-3">
+                    <span class="font-semibold flex items-center gap-2">
+                      <span class="text-xl">🎯</span> Mobile Legends
+                    </span>
+                    <span class="accent-primary font-bold">85%</span>
+                  </div>
+                  <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                    <div class="skill-bar" data-width="85" style="width: 0%"></div>
+                  </div>
+                </div>
+                
+                <!-- Skill 3 -->
+                <div>
+                  <div class="flex justify-between mb-3">
+                    <span class="font-semibold flex items-center gap-2">
+                      <span class="text-xl">🤝</span> Teamwork
+                    </span>
+                    <span class="accent-primary font-bold">80%</span>
+                  </div>
+                  <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                    <div class="skill-bar" data-width="80" style="width: 0%"></div>
+                  </div>
+                </div>
+                
+                <!-- Skill 4 -->
+                <div>
+                  <div class="flex justify-between mb-3">
+                    <span class="font-semibold flex items-center gap-2">
+                      <span class="text-xl">🧠</span> Strategi
+                    </span>
+                    <span class="accent-primary font-bold">75%</span>
+                  </div>
+                  <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                    <div class="skill-bar" data-width="75" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Experience Section -->
+      <section id="experience" class="py-20 bg-primary">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16 scroll-reveal">
+            <h2 class="font-display text-4xl sm:text-5xl font-bold mb-4">Pengalaman <span class="gradient-text">Saya</span></h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] mx-auto rounded-full"></div>
+          </div>
+          
+          <div class="max-w-3xl mx-auto">
+            <div class="bg-secondary rounded-3xl p-8 shadow-xl hover-lift scroll-reveal">
+              <div class="flex items-start gap-6">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--accent-primary)] to-[var(--accent-secondary)] flex items-center justify-center text-white text-2xl flex-shrink-0">
+                  🏐
+                </div>
+                <div>
+                  <h3 class="font-display text-xl font-bold mb-2">Ekstrakurikuler Voli</h3>
+                  <p class="accent-primary font-medium mb-3">SMAN 1 Subang • 2024 – 2025</p>
+                  <p class="opacity-70">
+                    Mengikuti kegiatan ekstrakurikuler voli di sekolah, yang membantu mengembangkan kemampuan kerja sama tim, disiplin, dan ketahanan fisik yang juga berguna dalam bermain game kompetitif.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Contact Section -->
+      <section id="contact" class="py-20 bg-secondary">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16 scroll-reveal">
+            <h2 class="font-display text-4xl sm:text-5xl font-bold mb-4">Hubungi <span class="gradient-text">Saya</span></h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] mx-auto rounded-full"></div>
+            <p class="mt-6 text-lg opacity-70 max-w-2xl mx-auto">
+              Tertarik untuk berkolaborasi atau ingin ngobrol? Jangan ragu untuk menghubungi saya!
+            </p>
+          </div>
+          
+          <div class="grid lg:grid-cols-2 gap-12">
+            <!-- Contact Info -->
+            <div class="space-y-6 scroll-reveal">
+              <div class="bg-primary rounded-2xl p-6 hover-lift flex items-center gap-4">
+                <div class="w-14 h-14 rounded-xl bg-accent-primary flex items-center justify-center text-white text-xl">
+                  📧
+                </div>
+                <div>
+                  <h4 class="font-semibold">Email</h4>
+                  <a href="mailto:haiqalabang73@gmail.com" class="accent-primary hover:underline">haiqalabang73@gmail.com</a>
+                </div>
+              </div>
+              
+              <div class="bg-primary rounded-2xl p-6 hover-lift flex items-center gap-4">
+                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white text-xl">
+                  📸
+                </div>
+                <div>
+                  <h4 class="font-semibold">Instagram</h4>
+                  <a href="https://instagram.com/000haiqal" target="_blank" rel="noopener noreferrer" class="accent-primary hover:underline">@000haiqal</a>
+                </div>
+              </div>
+              
+              <div class="bg-primary rounded-2xl p-6 hover-lift flex items-center gap-4">
+                <div class="w-14 h-14 rounded-xl bg-accent-secondary flex items-center justify-center text-white text-xl">
+                  📍
+                </div>
+                <div>
+                  <h4 class="font-semibold">Lokasi</h4>
+                  <p class="opacity-70">Subang, Jawa Barat, Indonesia</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="bg-primary rounded-3xl p-8 shadow-xl scroll-reveal" style="transition-delay: 0.2s">
+              <form id="contact-form" class="space-y-6">
+                <div>
+                  <label for="contact-name" class="block text-sm font-medium mb-2">Nama Lengkap</label>
+                  <input type="text" id="contact-name" name="name" required
+                    class="w-full px-4 py-3 rounded-xl bg-secondary border border-gray-200 dark:border-gray-700 focus:border-[var(--accent-primary)]"
+                    placeholder="Masukkan nama Anda">
+                </div>
+                
+                <div>
+                  <label for="contact-email" class="block text-sm font-medium mb-2">Email</label>
+                  <input type="email" id="contact-email" name="email" required
+                    class="w-full px-4 py-3 rounded-xl bg-secondary border border-gray-200 dark:border-gray-700 focus:border-[var(--accent-primary)]"
+                    placeholder="contoh@email.com">
+                </div>
+                
+                <div>
+                  <label for="contact-message" class="block text-sm font-medium mb-2">Pesan</label>
+                  <textarea id="contact-message" name="message" rows="4" required
+                    class="w-full px-4 py-3 rounded-xl bg-secondary border border-gray-200 dark:border-gray-700 focus:border-[var(--accent-primary)] resize-none"
+                    placeholder="Tulis pesan Anda..."></textarea>
+                </div>
+                
+                <button type="submit" id="submit-btn"
+                  class="w-full py-4 rounded-xl bg-accent-primary text-white font-semibold hover:scale-[1.02] transition-transform shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                  <span id="submit-text">Kirim Pesan</span>
+                  <svg id="submit-spinner" class="hidden w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                </button>
+              </form>
+              
+              <!-- Messages List -->
+              <div id="messages-section" class="mt-8 hidden">
+                <h4 class="font-semibold mb-4 flex items-center gap-2">
+                  <span>📬</span> Pesan Terkirim
+                </h4>
+                <div id="messages-list" class="space-y-3 max-h-48 overflow-y-auto"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Footer -->
+      <footer class="py-8 bg-primary border-t border-gray-200 dark:border-gray-700">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="opacity-70 text-center md:text-left" id="footer-copyright">
+              © 2025 Muhamad Haiqal. Semua hak dilindungi.
+            </p>
+            <div class="flex items-center gap-4">
+              <a href="https://instagram.com/000haiqal" target="_blank" rel="noopener noreferrer" class="opacity-70 hover:opacity-100 transition-opacity">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/>
+                </svg>
+              </a>
+              <a href="mailto:haiqalabang73@gmail.com" class="opacity-70 hover:opacity-100 transition-opacity">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+    
+    <!-- Chatbot -->
+    <div id="chatbot-container" class="fixed bottom-6 right-6 z-50">
+      <button id="chatbot-toggle" class="w-14 h-14 rounded-full bg-accent-primary text-white shadow-lg hover:scale-110 transition-transform flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+        </svg>
+      </button>
+      
+      <div id="chatbot-window" class="hidden absolute bottom-16 right-0 w-80 sm:w-96 bg-secondary rounded-2xl shadow-2xl overflow-hidden">
+        <div class="bg-accent-primary text-white p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">🤖</div>
+            <div>
+              <h4 class="font-semibold">Haiqal Bot</h4>
+              <p class="text-xs opacity-80">Online</p>
+            </div>
+          </div>
+          <button id="chatbot-close" class="hover:bg-white/20 p-2 rounded-full transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        
+        <div id="chat-messages" class="h-64 overflow-y-auto p-4 space-y-3 bg-primary">
+          <div class="chat-bubble flex gap-2">
+            <div class="w-8 h-8 rounded-full bg-accent-primary flex items-center justify-center text-white text-sm flex-shrink-0">🤖</div>
+            <div class="bg-secondary rounded-2xl rounded-tl-none p-3 max-w-[80%]">
+              <p class="text-sm">Halo! Saya Haiqal Bot 👋 Ada yang bisa saya bantu?</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="p-4 border-t border-gray-200 dark:border-gray-700 bg-secondary">
+          <div class="flex gap-2">
+            <input type="text" id="chat-input" placeholder="Ketik pesan..."
+              class="flex-1 px-4 py-2 rounded-full bg-primary border border-gray-200 dark:border-gray-700 text-sm">
+            <button id="chat-send" class="w-10 h-10 rounded-full bg-accent-primary text-white flex items-center justify-center hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+              </svg>
+            </button>
+          </div>
+          <div class="flex gap-2 mt-3 flex-wrap">
+            <button class="quick-reply px-3 py-1 text-xs rounded-full bg-primary hover:bg-accent-primary hover:text-white transition-colors">Tentang Haiqal</button>
+            <button class="quick-reply px-3 py-1 text-xs rounded-full bg-primary hover:bg-accent-primary hover:text-white transition-colors">Kemampuan</button>
+            <button class="quick-reply px-3 py-1 text-xs rounded-full bg-primary hover:bg-accent-primary hover:text-white transition-colors">Kontak</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Configuration
+    const defaultConfig = {
+      hero_title: 'Pro Player',
+      hero_subtitle: 'Mobile Legends',
+      profile_name: 'Muhamad Haiqal',
+      profile_bio: 'Calon Pro Player Mobile Legends',
+      footer_text: '© 2025 Muhamad Haiqal. Semua hak dilindungi.',
+      background_color: '#faf8f5',
+      surface_color: '#ffffff',
+      text_color: '#2d3748',
+      primary_action_color: '#4a90a4',
+      secondary_action_color: '#d4a574'
+    };
+    
+    let config = { ...defaultConfig };
+    let messages = [];
+    
+    // Data Handler for contact form messages
+    const dataHandler = {
+      onDataChanged(data) {
+        messages = data;
+        renderMessages();
+      }
+    };
+    
+    // Render messages
+    function renderMessages() {
+      const messagesList = document.getElementById('messages-list');
+      const messagesSection = document.getElementById('messages-section');
+      
+      if (messages.length === 0) {
+        messagesSection.classList.add('hidden');
+        return;
+      }
+      
+      messagesSection.classList.remove('hidden');
+      
+      const existingItems = new Map(
+        [...messagesList.children].map(el => [el.dataset.id, el])
+      );
+      
+      messages.forEach(msg => {
+        if (existingItems.has(msg.__backendId)) {
+          existingItems.delete(msg.__backendId);
+        } else {
+          const div = document.createElement('div');
+          div.dataset.id = msg.__backendId;
+          div.className = 'bg-secondary rounded-lg p-3 text-sm';
+          div.innerHTML = `
+            <p class="font-medium">${escapeHtml(msg.name)}</p>
+            <p class="opacity-70 text-xs">${escapeHtml(msg.email)}</p>
+            <p class="mt-1 opacity-80">${escapeHtml(msg.message)}</p>
+          `;
+          messagesList.appendChild(div);
+        }
+      });
+      
+      existingItems.forEach(el => el.remove());
+    }
+    
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+    
+    // Show toast notification
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast px-4 py-3 rounded-lg shadow-lg flex items-center gap-2 ${
+        type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+      }`;
+      toast.innerHTML = `
+        <span>${type === 'success' ? '✓' : '✕'}</span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+    
+    // Apply colors to UI
+    function applyColors() {
+      const root = document.documentElement;
+      const isDark = root.classList.contains('dark');
+      
+      if (!isDark) {
+        root.style.setProperty('--bg-primary', config.background_color);
+        root.style.setProperty('--bg-secondary', config.surface_color);
+        root.style.setProperty('--text-primary', config.text_color);
+        root.style.setProperty('--accent-primary', config.primary_action_color);
+        root.style.setProperty('--accent-secondary', config.secondary_action_color);
+      }
+    }
+    
+    // Update UI from config
+    function updateUI() {
+      document.getElementById('hero-title').innerHTML = `<span class="gradient-text">${config.hero_title || defaultConfig.hero_title}</span>`;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('hero-name').textContent = config.profile_name || defaultConfig.profile_name;
+      document.getElementById('sidebar-name').textContent = config.profile_name || defaultConfig.profile_name;
+      document.getElementById('about-name').textContent = config.profile_name || defaultConfig.profile_name;
+      document.getElementById('about-title').textContent = config.profile_bio || defaultConfig.profile_bio;
+      document.getElementById('footer-copyright').textContent = config.footer_text || defaultConfig.footer_text;
+      applyColors();
+    }
+    
+    // Element SDK Implementation
+    async function onConfigChange(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      updateUI();
+    }
+    
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              cfg.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              cfg.surface_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => cfg.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              cfg.primary_action_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => cfg.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              cfg.secondary_action_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+    
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['hero_title', cfg.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', cfg.hero_subtitle || defaultConfig.hero_subtitle],
+        ['profile_name', cfg.profile_name || defaultConfig.profile_name],
+        ['profile_bio', cfg.profile_bio || defaultConfig.profile_bio],
+        ['footer_text', cfg.footer_text || defaultConfig.footer_text]
+      ]);
+    }
+    
+    // Initialize SDKs
+    async function initApp() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues
+        });
+      }
+      
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Data SDK init failed');
+        }
+      }
+      
+      // Initial UI update
+      updateUI();
+      initInteractions();
+    }
+    
+    // Initialize all interactions
+    function initInteractions() {
+      // Theme Toggle
+      const themeToggle = document.getElementById('theme-toggle');
+      const html = document.documentElement;
+      
+      themeToggle.addEventListener('click', () => {
+        html.classList.toggle('dark');
+        applyColors();
+      });
+      
+      // Mobile Menu
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const sidebar = document.getElementById('sidebar');
+      
+      mobileMenuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full');
+      });
+      
+      // Close sidebar on link click (mobile)
+      document.querySelectorAll('.sidebar-link').forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) {
+            sidebar.classList.add('-translate-x-full');
+          }
+        });
+      });
+      
+      // Scroll Reveal Animation
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((e
